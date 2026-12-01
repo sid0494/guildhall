@@ -8,16 +8,16 @@ dependencies = [
     "alembic>=1.20.1",
     "annotated-types>=0.8.0",
     "botocore>=1.43.117",
-    "cronsim>=2.8",
+    "cronsim>=2.9",
     "cryptography>=50.0.2",
-    "fastapi>=0.162.4",
+    "fastapi>=0.165.0",
     "httpx>=0.28.1",
     "limits>=5.8.0",
-    "psycopg[binary]>=3.3.8",
-    "pydantic>=2.14.3",
-    "pydantic-settings>=2.16.2",
-    "redis>=8.1.0",
-    "sqlalchemy[asyncio]>=2.1.8",
+    "psycopg[binary]>=3.3.9",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "redis>=8.2.0",
+    "sqlalchemy[asyncio]>=2.1.9",
     "structlog>=26.1.0",
     "uvicorn>=0.54.0",
 ]
@@ -28,7 +28,7 @@ guildhall-api = "guildhall.bootstrap:api_main"
 guildhall-register-commands = "guildhall.bootstrap:register_commands_main"
 
 [build-system]
-requires = ["uv_build>=0.13.7,<0.14"]
+requires = ["uv_build>=0.13.9,<0.14"]
 build-backend = "uv_build"
 
 [tool.ruff.lint]
@@ -102,8 +102,8 @@ dev = [
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
-    "pytest-asyncio>=1.4.1.post1",
-    "ruff>=0.17.4",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
     "types-aiobotocore[s3,sqs]>=3.10.0",
 ]
 
