@@ -82,7 +82,7 @@ services:
     # A public HTTPS URL for the api, so Discord can reach it (docs/adr/0060).
     # Needs GUILDHALL_NGROK_AUTHTOKEN and GUILDHALL_NGROK_DOMAIN in .env; the
     # defaults keep compose usable without them.
-    image: ngrok/ngrok:3.39.13-debian@sha256:ff3b5c3674432d14a786349908b7bdf28ee56c25662637afcbe7180d471993ef
+    image: ngrok/ngrok:3.39.17-debian@sha256:4df1fd68f6dfbcea2e43febba850269c308ae5cae6bc4f64486d17e818e39bb9
     profiles: [tunnel]
     command: ["http", "api:8000", "--url", "https://${GUILDHALL_NGROK_DOMAIN:-}"]
     environment:
@@ -96,7 +96,7 @@ services:
       - "127.0.0.1:4040:4040"
 
   postgres:
-    image: postgres:18.6-trixie@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42
+    image: postgres:19.0-trixie@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
     environment:
       POSTGRES_USER: guildhall
       POSTGRES_DB: guildhall
@@ -112,7 +112,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:8.10.3-trixie@sha256:1f88291b4c57bdf249f02eb085a8669889b2d2954e91d4de5118a5da6b78dd53
+    image: redis:8.12.2-trixie@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
     # Rate-limit buckets rebuild themselves, so nothing is written to disk.
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     ports:
@@ -125,7 +125,7 @@ services:
 
   moto:
     # Open-source emulator for the AWS APIs the platform uses: SQS and S3.
-    image: motoserver/moto:5.2.5@sha256:59a1965d845249b04def37a0e2565f9cc6c44543cb89b68e90f28f344b3b0d1a
+    image: motoserver/moto:5.2.7@sha256:9d6a02f85c40484818cece7a5f54cb27ca4a5eabcfe395c8da1462dcd4997219
     ports:
       - "127.0.0.1:5000:5000"
     healthcheck:
